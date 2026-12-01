@@ -1,0 +1,237 @@
+<!-- =====================================================================
+     THE SURREY CRICKETERS – HOME PAGE – MENUS: the tiles
+     Lives in: the Home page (https://surreycricketers.com/),
+       Custom HTML block 7 of 18.
+     Each tile opens its menu panel underneath it. The panels are the next
+     four blocks (07 to 10), hidden until a tile is clicked.
+     ===================================================================== -->
+<section class="tsc tsc-pat-sage tsc-sec" id="tsc-menus" aria-labelledby="tsc-menus-h">
+<!-- MENUS: tiles. Each tile opens its menu panel underneath it. The panels live in the next four Custom HTML blocks (hidden until opened). -->
+<style>.tsc .tscm-grid{align-items:stretch}
+.tsc button.tscm-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;max-width:none;min-height:0;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:none;color:var(--ink);font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.4;letter-spacing:0;text-transform:none;text-align:left;text-shadow:none;white-space:normal;vertical-align:top;cursor:pointer;overflow:visible;-webkit-appearance:none;appearance:none;transition:opacity .8s ease,transform .35s ease,box-shadow .3s ease,border-color .2s}
+.tsc button.tscm-tile:hover{background:var(--card);color:var(--ink);transform:translateY(-4px);box-shadow:0 16px 34px rgba(24,38,31,.14)}
+.tsc button.tscm-tile:focus{outline:none}
+.tsc button.tscm-tile:focus-visible{outline:2px solid var(--ball);outline-offset:3px}
+.tsc .tscm-tile .tsc-tile__img{position:relative;border-radius:15px 15px 0 0}
+/* menu card pictures are drawn with lots of paper around them, so zoom in a little to let the dish fill the card (the buffet board is wide, so it stays nearly full size) */
+.tsc button.tscm-tile .tsc-tile__img img{transform:scale(1.18)}
+.tsc button.tscm-tile:hover .tsc-tile__img img{transform:scale(1.23)}
+.tsc button#tscm-tile-buffet .tsc-tile__img img{transform:scale(1.03)}
+.tsc button#tscm-tile-buffet:hover .tsc-tile__img img{transform:scale(1.08)}
+.tsc .tscm-tile .tscm-tag{top:12px;left:12px;padding:7px 12px 7px 9px;font-size:10.5px}
+.tsc .tscm-tile .tscm-tag svg{animation:tscm-spin 12s linear infinite}
+@keyframes tscm-spin{to{transform:rotate(360deg)}}
+.tsc .tscm-tile__body{display:flex;flex-direction:column;flex:1;gap:4px;padding:16px 18px}
+.tsc .tscm-tile__when{font-size:11.5px;font-weight:600;line-height:1.45;letter-spacing:.16em;text-transform:uppercase;color:var(--ball)}
+.tsc .tscm-tile__name{margin:0 0 10px;font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.12;color:var(--ink)}
+.tsc .tscm-tile__cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pitch)}
+.tsc .tscm-close-l{display:none}
+.tsc .tscm-plus{position:relative;flex:none;width:30px;height:30px;border:1.5px solid var(--pitch);border-radius:50%;color:var(--pitch);transition:background-color .2s,color .2s,transform .35s ease}
+.tsc .tscm-plus::before,.tsc .tscm-plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.tsc .tscm-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.tsc .tscm-tile:hover .tscm-plus{background:var(--pitch);color:#F7F3E9}
+.tsc button.tscm-tile.is-open{border-color:var(--pitch);box-shadow:0 16px 34px rgba(24,38,31,.16);transform:none}
+.tsc button.tscm-tile--xmas.is-open{border-color:var(--ball)}
+.tsc button.tscm-tile--xmas.is-open .tscm-plus{border-color:var(--ball);background:var(--ball)}
+.tsc .tscm-tile.is-open .tscm-plus{transform:rotate(45deg);background:var(--pitch);color:#F7F3E9}
+.tsc .tscm-tile.is-open .tscm-open-l{display:none}
+.tsc .tscm-tile.is-open .tscm-close-l{display:inline}
+.tsc .tscm-tile.is-open::after{content:"";position:absolute;left:50%;bottom:-22px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:11px solid var(--pitch);transform:translateX(-50%);z-index:2}
+.tsc .tscm-tile--xmas.is-open::after{border-bottom-color:var(--ball)}
+.tsc .tscm-panel{--px:clamp(20px,3.4vw,44px);position:relative;display:none;flex:0 0 100%;flex-direction:column;width:100%;max-width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pitch);border-radius:16px;box-shadow:0 22px 50px rgba(24,38,31,.12);text-align:left;scroll-margin-top:110px}
+.tsc .tscm-panel--xmas{border-top-color:var(--ball)}
+.tsc.tscm--js .tscm-panel.is-open{display:flex;animation:tscm-in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes tscm-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.tsc .tscm-phead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 28px;padding:clamp(22px,3vw,34px) var(--px) 20px;border-bottom:1px solid var(--line)}
+.tsc .tscm-ptitles{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tsc .tscm-pwhen{margin:0;font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:var(--ball)}
+.tsc .tscm-ptitle{margin:0;font-family:var(--serif);font-size:clamp(30px,3.2vw,42px);font-weight:600;line-height:1.08;letter-spacing:-.01em;text-transform:none;color:var(--ink);outline:none}
+.tsc .tscm-pprice{margin:2px 0 0;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.4;color:var(--pitch-2)}
+.tsc .tscm-pactions{display:flex;flex:none;align-items:center;gap:10px}
+.tsc a.tscm-dl{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin:0;padding:0 20px;border:1.5px solid var(--pitch);border-radius:999px;background:transparent;color:var(--pitch);font-size:12.5px;font-weight:600;line-height:1;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.tsc a.tscm-dl:hover{background:var(--pitch);color:#F7F3E9}
+.tsc .tscm-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px var(--px);border-bottom:1px solid var(--line);background:var(--flannel)}
+.tsc .tscm-filter-k{display:inline-flex;align-items:center;gap:6px;margin-right:4px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tsc button.tscm-chip{min-height:36px;margin:0;padding:0 15px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);box-shadow:none;color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:500;line-height:1;letter-spacing:.01em;text-transform:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.tsc button.tscm-chip:hover{border-color:var(--pitch);background:var(--card);color:var(--ink)}
+.tsc button.tscm-chip.is-on{border-color:var(--pitch);background:var(--pitch);color:#F7F3E9}
+.tsc button.tscm-chip:focus-visible,.tsc button.tscm-x:focus-visible,.tsc a.tscm-dl:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+.tsc .tscm-pscroll{position:relative;min-height:0}
+.tsc .tscm-pbody{max-height:min(640px,calc(100vh - 300px));overflow-y:auto;padding:28px var(--px) 26px;outline:none}
+.tsc .tscm-pbody:focus-visible{box-shadow:inset 0 0 0 2px var(--ball)}
+.tsc .tscm-pbody::-webkit-scrollbar{width:12px}
+.tsc .tscm-pbody::-webkit-scrollbar-track{background:var(--outfield)}
+.tsc .tscm-pbody::-webkit-scrollbar-thumb{min-height:48px;border:3px solid var(--outfield);border-radius:12px;background:#9DB3A2}
+.tsc .tscm-pbody::-webkit-scrollbar-thumb:hover{background:var(--pitch-2)}
+.tsc .tscm-more{position:absolute;left:0;right:12px;bottom:0;display:flex;align-items:flex-end;justify-content:center;gap:8px;height:76px;padding-bottom:12px;background:linear-gradient(to bottom,rgba(255,253,248,0),var(--card) 72%);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ball);pointer-events:none;opacity:0;transition:opacity .25s}
+.tsc .tscm-more::after{content:"";width:7px;height:7px;margin-bottom:4px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.tsc .tscm-pscroll.is-more .tscm-more{opacity:1}
+.tsc .tscm-book{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 24px;padding:14px var(--px);border-top:1px solid var(--line);border-radius:0 0 15px 15px;background:var(--outfield)}
+.tsc .tscm-book .tsc-btn{min-height:46px}
+.tsc a.tscm-book-more{font-size:14.5px;font-weight:600;color:var(--ball);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.tsc a.tscm-book-more:hover{color:var(--ink)}
+.tsc .tscm-cols{columns:2;column-gap:56px}
+html.tscm-menu-open .tsc-fab{opacity:0;visibility:hidden;pointer-events:none}
+.tsc .tscm-chef{display:inline-flex;margin-right:7px;color:var(--ball);vertical-align:-2px;cursor:help}
+.tsc .tscm-foot{margin:8px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.65;color:var(--muted)}
+.tsc .tscm-foot .tscm-chef{vertical-align:-3px}
+.tsc .tscm-nomatch{margin:0;padding:24px 0;text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted)}
+.tsc button.tscm-x{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;min-height:0;margin:0;padding:0;border:1.5px solid var(--line-2);border-radius:50%;background:transparent;box-shadow:none;color:var(--ink);line-height:1;cursor:pointer;transition:background-color .2s,border-color .2s}
+.tsc button.tscm-x::before,.tsc button.tscm-x::after{content:"";position:absolute;left:50%;top:50%;width:17px;height:1.8px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.tsc button.tscm-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.tsc button.tscm-x:hover{background:var(--outfield);border-color:var(--pitch);color:var(--ink)}
+.tsc:not(.tscm--js) .tscm-x{display:none}
+.tscm-store{display:none}
+.tsc .tscm-menu section{margin:0 0 34px;break-inside:avoid;-webkit-column-break-inside:avoid}
+.tsc .tscm-menu h4{position:relative;margin:0 0 18px;padding:0 0 11px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--pitch)}
+.tsc .tscm-menu h4::after{content:"";position:absolute;left:0;bottom:-1px;width:44px;height:2px;background:var(--ball)}
+.tsc .tscm-menu section>p{margin:-6px 0 14px;font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.tsc .tscm-menu section>p.a{margin:14px 0 0}
+.tsc .tscm-menu ul{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.tsc .tscm-menu li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:16px;margin:0;padding:0;list-style:none}
+.tsc .tscm-menu li::before{content:none}
+.tsc .tscm-menu li>b{font-size:16.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.tsc .tscm-menu li>i{font-family:var(--serif);font-size:17px;font-style:normal;font-weight:500;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:var(--pitch)}
+.tsc .tscm-menu li>small{grid-column:1 / -1;margin-top:2px;font-size:15px;line-height:1.55;color:var(--muted)}
+.tsc .tscm-menu li>small>em{display:inline-block;margin-right:8px;font-size:11.5px;font-style:normal;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ball)}
+.tsc .tscm-menu abbr{display:inline-block;margin-left:6px;padding:0 7px 1px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-family:var(--sans);font-size:12px;font-style:normal;font-weight:600;line-height:1.5;letter-spacing:.04em;text-transform:lowercase;text-decoration:none;color:var(--pitch-2);vertical-align:2px;cursor:help}
+.tsc .tscm-menu li.is-hidden,.tsc .tscm-menu section.is-hidden,.tsc .tscm-menu .tscm-deals.is-hidden,.tsc .tscm-menu .tscm-intro.is-hidden{display:none}
+.tsc .tscm-menu .tscm-deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 32px}
+.tsc .tscm-menu .tscm-deals>div,.tsc .tscm-menu .tscm-fww>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tsc .tscm-menu .tscm-deals>div{padding:16px 18px;border-radius:12px;background:var(--pitch);color:#C3D1C6}
+.tsc .tscm-menu .tscm-deals em,.tsc .tscm-menu .tscm-fww em{font-size:11.5px;font-style:normal;font-weight:600;line-height:1.5;letter-spacing:.18em;text-transform:uppercase;color:#E2C27A}
+.tsc .tscm-menu .tscm-deals strong{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2;color:#FFFDF8}
+.tsc .tscm-menu .tscm-deals span{font-size:14px;line-height:1.5;color:#C3D1C6}
+.tsc .tscm-menu .tscm-deals i{margin-top:4px;font-family:var(--serif);font-size:16px;color:#FFFDF8}
+.tsc .tscm-courses{max-width:720px;margin:0 auto;text-align:center}
+.tsc .tscm-courses .tscm-intro{max-width:580px;margin:0 auto 30px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5;color:var(--pitch-2)}
+.tsc .tscm-courses section{margin-bottom:36px}
+.tsc .tscm-courses h4{display:flex;align-items:center;gap:18px;margin-bottom:20px;padding:0;border:0;font-size:25px}
+.tsc .tscm-courses h4::before,.tsc .tscm-courses h4::after{content:"";position:static;flex:1;width:auto;height:1px;background:var(--line-2)}
+.tsc .tscm-courses section>p{margin:-8px 0 18px}
+.tsc .tscm-courses section>p.a{margin:18px 0 0}
+.tsc .tscm-courses ul{gap:18px}
+.tsc .tscm-courses li{display:block}
+.tsc .tscm-courses li>b{display:block;font-family:var(--serif);font-size:19px}
+.tsc .tscm-courses li>i{display:inline-block;margin-top:2px;font-size:15px;font-style:italic;color:var(--ball)}
+.tsc .tscm-courses li>small{display:block}
+.tsc .tscm-courses ~ .tscm-foot{text-align:center}
+.tsc .tscm-drops{display:flex;flex-direction:column;gap:10px;max-width:920px;margin:0 auto}
+.tsc .tscm-drops details{margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--flannel);transition:border-color .2s,background-color .2s}
+.tsc .tscm-drops details.is-open{border-color:var(--pitch);background:var(--card)}
+.tsc .tscm-drops summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;padding:15px 56px 15px 20px;list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.tsc .tscm-drops summary::-webkit-details-marker{display:none}
+.tsc .tscm-drops summary::marker{content:""}
+.tsc .tscm-drops summary::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--pitch);border-bottom:2px solid var(--pitch);transform:rotate(45deg);transition:transform .3s ease,margin .3s ease}
+.tsc .tscm-drops details.is-open>summary::after{margin-top:-2px;transform:rotate(225deg)}
+.tsc .tscm-drops summary:focus-visible{outline:2px solid var(--ball);outline-offset:2px}
+.tsc .tscm-drops summary strong{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;color:var(--ink);transition:color .2s}
+.tsc .tscm-drops summary:hover strong{color:var(--pitch-2)}
+.tsc .tscm-drops summary em{padding:4px 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);font-size:12.5px;font-style:normal;font-weight:600;line-height:1.3;letter-spacing:.01em;white-space:nowrap;color:var(--ball)}
+.tsc .tscm-drops details>div{padding:6px 20px 22px;border-top:1px solid var(--line)}
+.tsc .tscm-drops details.is-open>div{animation:tscm-in .35s ease}
+.tsc .tscm-drops details>div>p{margin:14px 0 4px;font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.tsc .tscm-drops details>div>p.w{font-family:var(--sans);font-style:normal;font-size:13.5px;font-weight:600;color:var(--pitch-2)}
+.tsc .tscm-drops details>div>p.q{margin-top:22px;font-size:16px;color:var(--pitch-2)}
+.tsc .tscm-drops ul{padding-top:12px}
+.tsc .tscm-drops h5{margin:22px 0 0;font-family:var(--sans);font-size:12px;font-weight:600;line-height:1.5;letter-spacing:.16em;text-transform:uppercase;color:var(--ball)}
+.tsc .tscm-drops ul.g2,.tsc .tscm-drops ul.g3{gap:12px}
+.tsc .tscm-menu .g2 li{grid-template-columns:minmax(0,1fr) repeat(2,66px);column-gap:10px}
+.tsc .tscm-menu .g3 li{grid-template-columns:minmax(0,1fr) repeat(3,66px);column-gap:10px}
+.tsc .tscm-menu .g2 li>b,.tsc .tscm-menu .g3 li>b{grid-column:1;grid-row:1}
+.tsc .tscm-menu .g2 li>small,.tsc .tscm-menu .g3 li>small{grid-column:1;grid-row:2}
+.tsc .tscm-menu .g2 li>span,.tsc .tscm-menu .g3 li>span{grid-row:1;text-align:right;font-family:var(--serif);font-size:16.5px;font-weight:500;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;color:var(--pitch)}
+.tsc .tscm-menu .g2 li>span:empty::after,.tsc .tscm-menu .g3 li>span:empty::after{content:"–";color:var(--line-2)}
+.tsc .tscm-menu li.h{padding-bottom:8px;border-bottom:1px dashed var(--line-2)}
+.tsc .tscm-menu li.h>span{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tsc .tscm-menu .tscm-fww{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 6px;padding:20px 24px;border-radius:12px;background:var(--pitch);color:#D3DED5}
+.tsc .tscm-menu .tscm-fww strong{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.15;color:#FFFDF8}
+.tsc .tscm-menu .tscm-fww span{font-size:16px;line-height:1.5;color:#D3DED5}
+.tsc .tscm-menu .tscm-fww b{font-weight:700;color:#E2C27A}
+.tsc .tscm-menu .tscm-fww svg{flex:none;width:70px;height:70px;color:#E2C27A}
+.tsc .tscm-pdfonly{max-width:560px;margin:10px auto 6px;text-align:center}
+.tsc .tscm-pdfonly p{margin:0 0 22px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;color:var(--pitch-2)}
+.tsc .tscm-pdfonly small{display:block;margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+@media (max-width:849px){
+.tsc .tscm-cols{columns:1}
+.tsc .tscm-tile__name{font-size:21px}
+}
+@media (max-width:600px){
+.tsc .tscm-tile__body{gap:3px;padding:12px 12px 13px}
+.tsc .tscm-tile__when{display:flex;align-items:flex-end;min-height:3em;font-size:10.5px;letter-spacing:.12em}
+.tsc .tscm-tile__name{min-height:2.2em;margin-bottom:6px;font-size:19px}
+.tsc .tscm-tile__cta{padding-top:10px;font-size:11px;letter-spacing:.1em}
+.tsc .tscm-plus{width:26px;height:26px}
+.tsc .tscm-tile .tscm-tag{top:8px;left:8px;padding:5px 9px 5px 7px;font-size:9px}
+.tsc .tscm-panel{--px:16px}
+.tsc .tscm-phead{gap:12px;padding:18px var(--px) 14px}
+.tsc .tscm-ptitle{font-size:27px}
+.tsc .tscm-pprice{font-size:17px}
+.tsc .tscm-courses .tscm-intro{margin-bottom:24px;font-size:17px}
+.tsc .tscm-pbody{max-height:max(260px,calc(100vh - 280px));padding:20px var(--px)}
+.tsc .tscm-pbody::-webkit-scrollbar{width:8px}
+.tsc .tscm-pbody::-webkit-scrollbar-thumb{border-width:2px}
+.tsc .tscm-more{right:8px}
+.tsc .tscm-filter{flex-wrap:nowrap;gap:6px;padding:10px var(--px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tsc .tscm-filter::-webkit-scrollbar{display:none}
+.tsc .tscm-filter-k{flex:none;font-size:11px;letter-spacing:.14em}
+.tsc button.tscm-chip{flex:none;min-height:34px;padding:0 12px;font-size:13px}
+.tsc .tscm-book{gap:10px 16px;padding:12px var(--px)}
+.tsc .tscm-panel--xmas .tscm-book{justify-content:space-between}
+.tsc a.tscm-book-more{font-size:13.5px}
+.tsc .tscm-book .tsc-btn{flex:0 0 auto;min-height:44px;padding:0 20px;font-size:12.5px}
+.tsc a.tscm-dl{min-height:42px;padding:0 13px;gap:7px;font-size:11.5px;letter-spacing:.1em}
+.tsc button.tscm-x{width:42px;height:42px}
+.tsc .tscm-menu .tscm-deals{display:flex;gap:10px;margin:0 calc(var(--px) * -1) 26px;padding:0 var(--px) 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--px);scrollbar-width:none}
+.tsc .tscm-menu .tscm-deals::-webkit-scrollbar{display:none}
+.tsc .tscm-menu .tscm-deals>div{flex:0 0 78%;padding:13px 16px;scroll-snap-align:start}
+.tsc .tscm-menu h4{font-size:22px}
+.tsc .tscm-courses h4{gap:12px;font-size:22px}
+.tsc .tscm-drops summary{padding:13px 44px 13px 14px}
+.tsc .tscm-drops summary::after{right:18px}
+.tsc .tscm-drops summary strong{font-size:19px}
+.tsc .tscm-drops details>div{padding:2px 14px 18px}
+.tsc .tscm-menu .tscm-fww{gap:12px;padding:16px}
+.tsc .tscm-menu .tscm-fww strong{font-size:21px}
+.tsc .tscm-menu .tscm-fww span{font-size:15px}
+.tsc .tscm-menu .tscm-fww svg{width:54px;height:54px}
+.tsc .tscm-menu li.h{display:none}
+.tsc .tscm-menu .g2 li,.tsc .tscm-menu .g3 li{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:0}
+.tsc .tscm-menu .g2 li{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tsc .tscm-menu .g2 li>b,.tsc .tscm-menu .g3 li>b,.tsc .tscm-menu .g2 li>small,.tsc .tscm-menu .g3 li>small{grid-column:1 / -1;grid-row:auto}
+.tsc .tscm-menu .g2 li>span,.tsc .tscm-menu .g3 li>span{display:flex;flex-direction:column;gap:1px;grid-row:auto;margin-top:8px;text-align:left;font-size:15.5px}
+.tsc .tscm-menu .g2 li>span::before,.tsc .tscm-menu .g3 li>span::before{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tsc .tscm-menu .g3 li>span:nth-of-type(1)::before{content:"175ml"}
+.tsc .tscm-menu .g3 li>span:nth-of-type(2)::before{content:"250ml"}
+.tsc .tscm-menu .g3 li>span:nth-of-type(3)::before,.tsc .tscm-menu .g2 li>span:nth-of-type(2)::before{content:"Bottle"}
+.tsc .tscm-menu .g2 li>span:nth-of-type(1)::before{content:"125ml"}
+.tsc .tscm-menu .g2 li>span:empty,.tsc .tscm-menu .g3 li>span:empty{visibility:hidden}
+}
+@media (max-width:420px){
+.tsc a.tscm-dl span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tsc a.tscm-dl{width:42px;padding:0;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+.tsc.tscm--js .tscm-panel.is-open,.tsc .tscm-drops details.is-open>div{animation:none}
+.tsc .tscm-tile .tscm-tag svg{animation:none}
+}</style>
+<noscript><style>.tscm-store{display:block !important;max-width:1180px;margin:0 auto;padding:0 20px 32px}.tsc .tscm-panel{display:flex;margin-top:24px}</style></noscript>
+  <div class="tsc-wrap">
+    <div class="tsc-head tsc-head--center">
+      <span class="tsc-eyebrow">Food &amp; drink</span>
+      <h2 class="tsc-h2" id="tsc-menus-h">Our menus</h2>
+      <div class="tsc-divider"><span class="tsc-wkt" aria-hidden="true"></span></div>
+      <p class="tsc-lede" style="margin:0 auto">Seasonal British cooking, pizzas from our wood-fired oven, and a bar full of local craft beers, artisan spirits and cracking cocktails.</p>
+    </div>
+    <div class="tsc-menus tscm-grid">
+<button type="button" class="tsc-card tsc-tile tscm-tile tsc-reveal" id="tscm-tile-main" data-menu="main" aria-expanded="false" aria-controls="tscm-main"><span class="tsc-tile__img"><img src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2026/11/Menu-tile-%E2%80%93-Main-Menu-illustrated.jpg?w=700&amp;ssl=1" alt="" width="1000" height="700" loading="lazy"></span><span class="tscm-tile__body"><span class="tscm-tile__when">Lunch &amp; dinner</span><span class="tscm-tile__name">Main Menu</span><span class="tscm-tile__cta"><span class="tscm-open-l">View menu</span><span class="tscm-close-l">Close menu</span><span class="tscm-plus" aria-hidden="true"></span></span></span></button>
+<button type="button" class="tsc-card tsc-tile tscm-tile tsc-reveal" id="tscm-tile-bar" data-menu="bar" aria-expanded="false" aria-controls="tscm-bar"><span class="tsc-tile__img"><img src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2026/11/Menu-tile-%E2%80%93-Bar-Menu-illustrated.jpg?w=700&amp;ssl=1" alt="" width="1000" height="700" loading="lazy"></span><span class="tscm-tile__body"><span class="tscm-tile__when">From the bar</span><span class="tscm-tile__name">Bar Menu</span><span class="tscm-tile__cta"><span class="tscm-open-l">View menu</span><span class="tscm-close-l">Close menu</span><span class="tscm-plus" aria-hidden="true"></span></span></span></button>
+<button type="button" class="tsc-card tsc-tile tscm-tile tsc-reveal" id="tscm-tile-kids" data-menu="kids" aria-expanded="false" aria-controls="tscm-kids"><span class="tsc-tile__img"><img src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2026/11/Menu-tile-%E2%80%93-Kids-Menu-illustrated.jpg?w=700&amp;ssl=1" alt="" width="1000" height="700" loading="lazy"></span><span class="tscm-tile__body"><span class="tscm-tile__when">For younger guests</span><span class="tscm-tile__name">Kids Menu</span><span class="tscm-tile__cta"><span class="tscm-open-l">View menu</span><span class="tscm-close-l">Close menu</span><span class="tscm-plus" aria-hidden="true"></span></span></span></button>
+<button type="button" class="tsc-card tsc-tile tscm-tile tsc-reveal" id="tscm-tile-buffet" data-menu="buffet" aria-expanded="false" aria-controls="tscm-buffet"><span class="tsc-tile__img"><img src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2026/11/Menu-tile-%E2%80%93-Finger-Buffet-illustrated.jpg?w=700&amp;ssl=1" alt="" width="1000" height="700" loading="lazy"></span><span class="tscm-tile__body"><span class="tscm-tile__when">Parties &amp; groups</span><span class="tscm-tile__name">Finger Buffet</span><span class="tscm-tile__cta"><span class="tscm-open-l">View menu</span><span class="tscm-close-l">Close menu</span><span class="tscm-plus" aria-hidden="true"></span></span></span></button>
+<button type="button" class="tsc-card tsc-tile tscm-tile tsc-reveal" id="tscm-tile-dessert" data-menu="dessert" aria-expanded="false" aria-controls="tscm-dessert"><span class="tsc-tile__img"><img src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2026/11/Menu-tile-%E2%80%93-Dessert-Menu-illustrated.jpg?w=700&amp;ssl=1" alt="" width="1000" height="700" loading="lazy"></span><span class="tscm-tile__body"><span class="tscm-tile__when">Something sweet</span><span class="tscm-tile__name">Dessert Menu</span><span class="tscm-tile__cta"><span class="tscm-open-l">View menu</span><span class="tscm-close-l">Close menu</span><span class="tscm-plus" aria-hidden="true"></span></span></span></button>
+<button type="button" class="tsc-card tsc-tile tscm-tile tscm-tile--xmas tsc-reveal" id="tscm-tile-festive" data-menu="festive" aria-expanded="false" aria-controls="tscm-festive"><span class="tsc-tile__img"><img src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2026/11/Menu-tile-%E2%80%93-Festive-Menu-illustrated-v2.jpg?w=700&amp;ssl=1" alt="" width="1000" height="700" loading="lazy"><span class="tsc-tag tscm-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>Christmas 2026</span></span><span class="tscm-tile__body"><span class="tscm-tile__when">19 Nov – 23 Dec</span><span class="tscm-tile__name">Festive Menu</span><span class="tscm-tile__cta"><span class="tscm-open-l">View menu</span><span class="tscm-close-l">Close menu</span><span class="tscm-plus" aria-hidden="true"></span></span></span></button>
+<button type="button" class="tsc-card tsc-tile tscm-tile tscm-tile--xmas tsc-reveal" id="tscm-tile-christmas" data-menu="christmas" aria-expanded="false" aria-controls="tscm-christmas"><span class="tsc-tile__img"><img src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2026/11/Menu-tile-%E2%80%93-Christmas-Day-illustrated.jpg?w=700&amp;ssl=1" alt="" width="1000" height="700" loading="lazy"><span class="tsc-tag tscm-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F3D58A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg>Christmas 2026</span></span><span class="tscm-tile__body"><span class="tscm-tile__when">25 December 2026</span><span class="tscm-tile__name">Christmas Day</span><span class="tscm-tile__cta"><span class="tscm-open-l">View menu</span><span class="tscm-close-l">Close menu</span><span class="tscm-plus" aria-hidden="true"></span></span></span></button>
+    </div>
+    <p class="tsc-note">Food is cooked to order, so there may be a short wait during busy periods. Our menus are subject to daily change.</p>
+  </div>
+</section>

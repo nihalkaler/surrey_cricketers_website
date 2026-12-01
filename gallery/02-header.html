@@ -1,0 +1,144 @@
+<!-- =====================================================================
+     THE SURREY CRICKETERS – GALLERY PAGE – HEADER
+     Lives in: the Gallery page (https://surreycricketers.com/gallery/),
+       Custom HTML block 3 of 5.
+     Logo, menu links and the Book a table button. Hides the theme's old header
+     on this page only.
+     The same header is on the Home, Gallery, Book a table and Privacy Policy
+     pages: change a link on all four.
+     ===================================================================== -->
+<header class="tsc tsch" aria-label="Site header">
+<!-- HEADER: new design. Hides the theme's old header on this page only. -->
+<style>/* Header: new design (Four Horseshoes style). Hides the theme's old header on this page only;
+   the header on the rest of the site is unchanged. */
+#header.header,.header-wrapper.stuck{display:none !important}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#tsc-menus,#tsc-hours,#tsc-christmas,#tsc-nye{scroll-margin-top:96px}
+.tsc.tsch{--h:86px;height:var(--h);overflow:visible;z-index:1000}
+.tsc .tsch__bar{position:fixed;top:var(--wp-admin--admin-bar--height,0px);left:0;right:0;z-index:1000;background:#FBF8EF;border-bottom:1px solid transparent;transition:box-shadow .3s ease,border-color .3s ease}
+.tsc .tsch__bar.is-scrolled,.tsc .tsch__bar.is-open{border-bottom-color:var(--line);box-shadow:0 8px 24px rgba(24,38,31,.08)}
+.tsc .tsch__in{display:flex;align-items:center;gap:24px;height:var(--h);transition:height .3s ease}
+.tsc .tsch__bar.is-scrolled .tsch__in{height:68px}
+.tsc a.tsch__brand{display:inline-flex;flex:none;align-items:center;gap:14px;color:var(--ink);text-decoration:none}
+.tsc .tsch__logo{display:block;flex:none;width:54px;height:54px;margin:0;border-radius:50%;transition:width .3s ease,height .3s ease}
+.tsc .tsch__bar.is-scrolled .tsch__logo{width:44px;height:44px}
+.tsc .tsch__name{display:flex;flex-direction:column;gap:3px;line-height:1}
+.tsc .tsch__name b{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.tsc .tsch__name small{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.tsc .tsch__nav{display:flex;align-items:center;gap:30px;margin-left:auto}
+.tsc .tsch__nav a{position:relative;padding:6px 0;font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap;transition:color .2s}
+.tsc .tsch__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ball);transform:scaleX(0);transform-origin:left center;transition:transform .25s ease}
+.tsc .tsch__nav a:hover{color:var(--ball)}
+.tsc .tsch__nav a:hover::after{transform:scaleX(1)}
+.tsc a.tsch__book{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:46px;margin:0;padding:0 24px;border-radius:999px;background:var(--pitch);color:#F7F3E9;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .2s}
+.tsc a.tsch__book:hover{background:var(--pitch-2);color:#F7F3E9}
+.tsc button.tsch__burger{display:none;position:relative;flex:none;width:46px;height:46px;min-height:0;margin:0;padding:0;border:1.5px solid var(--line-2);border-radius:50%;background:transparent;box-shadow:none;color:var(--ink);cursor:pointer;font-size:0;line-height:1}
+.tsc button.tsch__burger:hover{border-color:var(--pitch);background:transparent;color:var(--ink)}
+.tsc .tsch__burger span,.tsc .tsch__burger span::before,.tsc .tsch__burger span::after{position:absolute;left:50%;width:18px;height:1.8px;margin-left:-9px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .2s}
+.tsc .tsch__burger span{top:50%;margin-top:-1px}
+.tsc .tsch__burger span::before,.tsc .tsch__burger span::after{content:"";left:0;margin-left:0}
+.tsc .tsch__burger span::before{top:-6px}
+.tsc .tsch__burger span::after{top:6px}
+.tsc .tsch__bar.is-open .tsch__burger span{background:transparent}
+.tsc .tsch__bar.is-open .tsch__burger span::before{transform:translateY(6px) rotate(45deg);background:var(--ink)}
+.tsc .tsch__bar.is-open .tsch__burger span::after{transform:translateY(-6px) rotate(-45deg);background:var(--ink)}
+.tsc .tsch__panel{border-top:1px solid var(--line);background:#FBF8EF}
+.tsc .tsch__panel:not([hidden]){animation:tsch-in .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes tsch-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.tsc .tsch__panel nav{display:flex;flex-direction:column;padding:10px 0 4px}
+.tsc .tsch__panel nav a{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2;color:var(--ink);text-decoration:none}
+.tsc .tsch__panel nav a::after{content:"→";font-family:var(--sans);font-size:18px;color:var(--ball)}
+.tsc .tsch__panel-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:20px 0 26px}
+.tsc .tsch__panel-foot a.tsch__book{flex:1 1 200px}
+.tsc .tsch__panel-foot a.tsch__tel{font-size:16px;font-weight:600;color:var(--pitch);text-decoration:none}
+.tsc a.tsch__brand:focus-visible,.tsc .tsch__nav a:focus-visible,.tsc a.tsch__book:focus-visible,.tsc button.tsch__burger:focus-visible,.tsc .tsch__panel a:focus-visible{outline:2px solid var(--ball);outline-offset:3px}
+@media (max-width:1100px){
+.tsc .tsch__nav,.tsc .tsch__in > a.tsch__book{display:none}
+.tsc button.tsch__burger{display:inline-flex}
+.tsc .tsch__right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.tsc .tsch__right a.tsch__book{display:inline-flex}
+}
+@media (min-width:1101px){
+.tsc .tsch__panel{display:none}
+.tsc .tsch__right a.tsch__book{display:none}
+}
+@media (max-width:600px){
+.tsc.tsch{--h:68px}
+.tsc .tsch__bar.is-scrolled .tsch__in{height:60px}
+.tsc .tsch__in{gap:12px}
+.tsc a.tsch__brand{gap:10px}
+.tsc .tsch__logo,.tsc .tsch__bar.is-scrolled .tsch__logo{width:42px;height:42px}
+.tsc .tsch__name b{font-size:17px;letter-spacing:.05em}
+.tsc .tsch__name small{font-size:8.5px;letter-spacing:.2em}
+.tsc .tsch__right a.tsch__book{display:none}
+.tsc button.tsch__burger{width:44px;height:44px}
+.tsc .tsch__panel nav a{font-size:23px;padding:12px 0}
+}
+@media (max-width:360px){
+.tsc .tsch__name small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+.tsc .tsch__bar,.tsc .tsch__in,.tsc .tsch__logo,.tsc .tsch__panel:not([hidden]){transition:none;animation:none}
+}</style>
+  <div class="tsch__bar">
+    <div class="tsc-wrap tsch__in">
+      <a class="tsch__brand" href="https://surreycricketers.com/" aria-label="The Surrey Cricketers, home">
+        <img class="tsch__logo" src="https://i0.wp.com/surreycricketers.com/wp-content/uploads/2019/07/Circular_Logo.png?w=120&amp;ssl=1" alt="" width="54" height="54" decoding="async">
+        <span class="tsch__name"><b>The Surrey Cricketers</b><small>Pub &amp; Kitchen &middot; Windlesham</small></span>
+      </a>
+      <nav class="tsch__nav" aria-label="Main">
+          <a href="https://surreycricketers.com/#tsc-menus">Menus</a>
+          <a href="https://surreycricketers.com/#tsc-christmas">Christmas</a>
+          <a href="https://surreycricketers.com/gallery/" aria-current="page">Gallery</a>
+          <a href="https://thesurreycricketers.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Vouchers</a>
+          <a href="#tsc-hours">Find us</a>
+      </nav>
+      <a class="tsch__book" href="https://surreycricketers.com/book/">Book a table</a>
+      <div class="tsch__right">
+        <a class="tsch__book" href="https://surreycricketers.com/book/">Book</a>
+        <button type="button" class="tsch__burger" aria-expanded="false" aria-controls="tsch-panel" aria-label="Open menu"><span></span></button>
+      </div>
+    </div>
+    <div class="tsch__panel" id="tsch-panel" hidden>
+      <div class="tsc-wrap">
+        <nav aria-label="Main">
+          <a href="https://surreycricketers.com/#tsc-menus">Menus</a>
+          <a href="https://surreycricketers.com/#tsc-christmas">Christmas</a>
+          <a href="https://surreycricketers.com/gallery/" aria-current="page">Gallery</a>
+          <a href="https://thesurreycricketers.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">Vouchers</a>
+          <a href="#tsc-hours">Find us</a>
+        </nav>
+        <div class="tsch__panel-foot">
+          <a class="tsch__book" href="https://surreycricketers.com/book/">Book a table</a>
+          <a class="tsch__tel" href="tel:+441276408890">01276 408890</a>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+(function () {
+  /* Header: tightens slightly once you scroll; on smaller screens the menu button opens the links underneath. */
+  var h = document.querySelector('.tsch');
+  if (!h || h.getAttribute('data-ready')) return;
+  h.setAttribute('data-ready', '1');
+  var bar = h.querySelector('.tsch__bar'), btn = h.querySelector('.tsch__burger'), panel = h.querySelector('.tsch__panel');
+  if (!bar || !btn || !panel) return;
+  var queued = false;
+  function onScroll() { queued = false; bar.classList.toggle('is-scrolled', window.pageYOffset > 8); }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; window.requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    bar.classList.toggle('is-open', open);
+    panel.hidden = !open;
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  panel.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && bar.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100 && bar.classList.contains('is-open')) setOpen(false); });
+})();
+</script>
+</header>

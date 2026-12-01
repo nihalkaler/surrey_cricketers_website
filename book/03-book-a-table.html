@@ -1,0 +1,82 @@
+<!-- =====================================================================
+     THE SURREY CRICKETERS – BOOK A TABLE PAGE – BOOK A TABLE PAGE
+     Lives in: the Book a table page (https://surreycricketers.com/book/),
+       Custom HTML block 4 of 5.
+     Title band, the ResDiary booking form and the "Good to know" notes.
+     The form itself is ResDiary's: change what it asks in ResDiary.
+     ===================================================================== -->
+<!-- BOOK A TABLE PAGE: the green title band, the booking form (from ResDiary) and the "Good to know" notes beside it. The form itself is ResDiary's: to change what it asks or the times it offers, change it in ResDiary. -->
+<style>/* Book a table page (this page only): title band, the ResDiary booking form in a card, and the notes beside it. */
+.page-wrapper:has(>.tscb-hero),#content:has(>.tscb-hero){padding-top:0;padding-bottom:0}
+.tsc.tscb-hero{padding:76px 0 70px;text-align:center}
+.tsc .tscb-h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,68px);line-height:1.04;letter-spacing:-.01em;text-transform:none;text-wrap:balance;color:#FFFDF8}
+.tsc .tscb-lede{max-width:560px;margin:16px auto 0;font-family:var(--serif);font-size:clamp(19px,2vw,23px);font-style:italic;font-weight:500;line-height:1.4;text-wrap:balance;color:#D3DED5}
+.tsc.tscb-main{padding:64px 0 96px}
+.tsc .tscb-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1180px;margin:0 auto}
+.tsc .tscb-form{padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 22px 50px rgba(24,38,31,.1)}
+.tsc .tscb-form iframe{display:block;width:100%;height:760px;margin:0;border:0;border-radius:8px;background:#FFF}
+.tsc .tscb-form__alt{margin:12px 8px 4px;font-size:14.5px;line-height:1.5;text-align:center;color:var(--muted)}
+.tsc .tscb-aside{display:grid;gap:16px}
+.tsc .tscb-card{padding:28px 26px 26px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tsc .tscb-card .tsc-eyebrow{margin:0 0 10px}
+.tsc .tscb-card h2{margin:0 0 18px;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.08;letter-spacing:-.005em;text-transform:none;color:var(--ink)}
+.tsc .tscb-list{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.tsc .tscb-list li{display:flex;align-items:flex-start;gap:14px;margin:0;padding:0;font-size:15.5px;line-height:1.55;color:var(--body)}
+.tsc .tscb-list svg{display:block;flex:none;margin-top:2px;color:var(--ball)}
+.tsc .tscb-list strong{display:block;margin:0 0 2px;font-weight:600;color:var(--ink)}
+.tsc .tscb-form__alt a,.tsc .tscb-list a{font-weight:600;color:var(--ball);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.tsc .tscb-form__alt a:hover,.tsc .tscb-list a:hover{color:var(--ink)}
+.tsc .tscb-card.tsc-dark{border-color:var(--pitch);background:var(--pitch);color:#D3DED5;text-align:center}
+.tsc .tscb-card.tsc-dark .tscb-btns{justify-content:center}
+.tsc .tscb-card.tsc-dark h2{color:#FFFDF8}
+.tsc .tscb-card.tsc-dark p{margin:0 0 22px;font-size:15.5px;line-height:1.6;color:#D3DED5}
+.tsc .tscb-btns{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:999px){
+.tsc .tscb-grid{grid-template-columns:minmax(0,1fr);max-width:720px}
+}
+@media (max-width:640px){
+.tsc.tscb-hero{padding:52px 0 48px}
+.tsc.tscb-main{padding:36px 0 64px}
+.tsc .tscb-form{padding:6px;border-radius:12px}
+.tsc .tscb-form iframe{height:820px}
+.tsc .tscb-card{padding:24px 20px 22px}
+.tsc .tscb-card h2{font-size:27px}
+.tsc .tscb-btns .tsc-btn{flex:1 1 auto}
+}</style>
+<section class="tsc tsc-dark tscb-hero" aria-labelledby="tscb-h">
+  <div class="tsc-wrap">
+    <span class="tsc-eyebrow">Reservations</span>
+    <h1 class="tscb-h1" id="tscb-h">Book a table</h1>
+    <p class="tscb-lede">Lunch, dinner or a Sunday catch-up &ndash; pick a day, a time and how many of you are coming.</p>
+  </div>
+</section>
+<section class="tsc tsc-pat tscb-main" aria-label="Booking form">
+  <div class="tsc-wrap">
+    <div class="tscb-grid">
+      <div class="tscb-form">
+        <iframe src="https://booking.resdiary.com/widget/Standard/TheSurreyCricketers/12156" title="Book a table at The Surrey Cricketers (booking form by ResDiary)"></iframe>
+        <p class="tscb-form__alt">Form not loading? Call us on <a href="tel:+441276408890">01276 408890</a> and we&rsquo;ll book you in.</p>
+      </div>
+      <aside class="tscb-aside" aria-label="Good to know">
+        <div class="tscb-card">
+          <h2>Good to know</h2>
+          <ul class="tscb-list">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.6c2.3.2 3.9 1.8 4.4 4.4"/></svg><span><strong>Nine or more of you?</strong>Give us a call on <a href="tel:+441276408890">01276 408890</a> and we&rsquo;ll make your booking for you. Eight or fewer, just book online.</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8h9v10.5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M15 10.5h1.8a2 2 0 0 1 2 2v2.6a2 2 0 0 1-2 2H15"/><path d="M6 8c0-1.8 1.3-3 3-3 .6-1 1.6-1.5 2.6-1.5 1.8 0 3.4 1.4 3.4 3.3V8"/></svg><span><strong>Walk-ins welcome</strong>Walk-ins are always welcome in the pub.</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><strong>Kitchen times</strong>Food from 11.30 every day, with a restricted menu Monday to Thursday, 15.00 &ndash; 17.00 (excluding bank holidays). See the <a href="#tsc-hours">opening hours</a> for when the kitchen closes.</span></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="8.5" width="17" height="12" rx="1.5"/><path d="M3.5 12.5h17M12 8.5v12"/><path d="M12 8.5c-1.6-3.4-5.5-3.6-5.5-1.4 0 1.4 2.3 1.4 5.5 1.4zM12 8.5c1.6-3.4 5.5-3.6 5.5-1.4 0 1.4-2.3 1.4-5.5 1.4z"/></svg><span><strong>Gift vouchers</strong>Treat someone to a meal out &ndash; <a href="https://thesurreycricketers.giftpro.co.uk/vouchers/treat-someone-to-a-treat/" target="_blank" rel="noopener">buy a gift voucher</a>.</span></li>
+          </ul>
+        </div>
+        <div class="tscb-card tsc-dark">
+          <span class="tsc-eyebrow">Christmas 2026</span>
+          <h2>Booking for Christmas?</h2>
+          <p>Our festive set menu runs from 19 November to 23 December, and there&rsquo;s a set menu for Christmas Day too.</p>
+          <div class="tscb-btns">
+            <a class="tsc-btn tsc-btn--red" href="https://surreycricketers.com/wp-content/uploads/2026/09/SS_festival_menu_2026.pdf" target="_blank" rel="noopener">Festive set menu</a>
+            <a class="tsc-btn tsc-btn--ghost" href="https://surreycricketers.com/wp-content/uploads/2026/09/SS_christmas_day_menu_2026-.pdf" target="_blank" rel="noopener">Christmas Day menu</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

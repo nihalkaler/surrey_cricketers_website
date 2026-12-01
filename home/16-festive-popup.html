@@ -1,0 +1,156 @@
+<!-- =====================================================================
+     THE SURREY CRICKETERS – HOME PAGE – FESTIVE POP-UP
+     Lives in: the Home page (https://surreycricketers.com/),
+       Custom HTML block 17 of 18.
+     The Christmas / New Year's Eve pop-up. The settings are the first lines
+     of the script: POPUP_ON (true / false), when the Christmas button goes
+     (XMAS_ENDS) and when the whole pop-up stops (POPUP_ENDS).
+     ===================================================================== -->
+<style>#tscpop{--pitch:#1F3D31;--night:#16211B;--ball:#A3302A;--card:#FFFDF8;--ink:#18261F;--body:#3A423D;--gold:#E2C27A;--on:#FBF3DF;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Jost','Gill Sans','Trebuchet MS',sans-serif;position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(14,21,18,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}#tscpop[hidden]{display:none}#tscpop.is-open{opacity:1;visibility:visible;transition:opacity .35s ease}#tscpop *,#tscpop *::before,#tscpop *::after{box-sizing:border-box}#tscpop .tscpop__card{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 40px);overflow:auto;margin:0;background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 30px 70px rgba(10,16,13,.42);padding:46px 40px 34px;text-align:center;font-family:var(--sans);font-size:16px;line-height:1.6;transform:translateY(18px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1);outline:none}#tscpop.is-open .tscpop__card{transform:none}#tscpop .tscpop__card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--ball) 50%,var(--night) 50%)}#tscpop .tscpop__card::after{content:"";position:absolute;inset:12px;top:16px;border:1px solid rgba(31,61,49,.16);border-radius:10px;pointer-events:none}#tscpop button{-webkit-appearance:none;appearance:none;margin:0;min-height:0;max-width:none;box-shadow:none;text-shadow:none;vertical-align:middle;font-family:var(--sans);letter-spacing:0;text-transform:none;line-height:1.2}#tscpop .tscpop__x{position:absolute;top:18px;right:18px;z-index:2;width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s}#tscpop .tscpop__x:hover{background:#EFE8D8}#tscpop .tscpop__icon{display:block;margin:0 auto 12px;color:#B48A3C}#tscpop .tscpop__eyebrow{margin:0 0 10px;padding:0;font-size:12px;line-height:1.4;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ball)}#tscpop .tscpop__nw{white-space:nowrap}#tscpop .tscpop__h{margin:0 0 12px;padding:0;font-family:var(--serif);font-style:normal;font-weight:600;font-size:clamp(30px,7vw,40px);line-height:1.06;letter-spacing:-.01em;text-transform:none;color:var(--ink);text-wrap:balance}#tscpop .tscpop__p{margin:0 auto 26px;padding:0;max-width:380px;font-size:16px;line-height:1.65;color:var(--body);text-wrap:balance}#tscpop .tscpop__opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}#tscpop .tscpop__opts.is-single{grid-template-columns:1fr}#tscpop .tscpop__opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;min-height:122px;padding:18px 10px 16px;border:0;border-radius:12px;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s}#tscpop .tscpop__opt:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,33,26,.26)}#tscpop .tscpop__opt--xmas{background:var(--ball);color:var(--on)}#tscpop .tscpop__opt--ny{background:linear-gradient(135deg,#0E1512 0%,#16211B 55%,#1F2E26 100%);color:var(--on);box-shadow:inset 0 0 0 1px rgba(226,194,122,.5)}#tscpop .tscpop__opt--ny:hover{box-shadow:inset 0 0 0 1px rgba(226,194,122,.5),0 10px 22px rgba(20,33,26,.26)}#tscpop .tscpop__opt-ic{display:block;color:#F3D58A}#tscpop .tscpop__opt-t{display:block;font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.05;color:var(--on)}#tscpop .tscpop__opt-s{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--on);opacity:.92}#tscpop .tscpop__opt-s svg{transition:transform .2s}#tscpop .tscpop__opt:hover .tscpop__opt-s svg{transform:translateY(3px)}#tscpop button:focus-visible{outline:2px solid var(--ball);outline-offset:3px}@media (max-width:480px){#tscpop{padding:14px}#tscpop .tscpop__card{padding:44px 22px 24px}#tscpop .tscpop__card::after{inset:8px;top:12px}#tscpop .tscpop__x{top:14px;right:14px}#tscpop .tscpop__p{font-size:15px;margin-bottom:22px}#tscpop .tscpop__opts{gap:10px}#tscpop .tscpop__opt{min-height:112px;padding:16px 6px 14px}#tscpop .tscpop__opt-t{font-size:20px}#tscpop .tscpop__opt-s{font-size:10.5px;letter-spacing:.12em}}@media (prefers-reduced-motion:reduce){#tscpop,#tscpop .tscpop__card,#tscpop .tscpop__opt,#tscpop .tscpop__opt-s svg{transition:none}}</style>
+<div id="tscpop" role="dialog" aria-modal="true" aria-labelledby="tscpop-h" aria-describedby="tscpop-p" hidden>
+  <div class="tscpop__card" tabindex="-1">
+    <button type="button" class="tscpop__x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <svg class="tscpop__icon" width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M24 4v12M24 32v12M4 24h12M32 24h12M10 10l8 8M30 30l8 8M38 10l-8 8M18 30l-8 8"/><circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none"/></svg>
+    <h2 class="tscpop__h" id="tscpop-h">Celebrate your festivities with&nbsp;us</h2>
+    <p class="tscpop__p" id="tscpop-p">Festive menus, Christmas Day and a New Year&rsquo;s Eve countdown with DJ Misty.</p>
+    <div class="tscpop__opts">
+      <button type="button" class="tscpop__opt tscpop__opt--xmas" data-target="tsc-christmas"><svg class="tscpop__opt-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5"/></svg><span class="tscpop__opt-t">Christmas</span><span class="tscpop__opt-s">See what&rsquo;s on <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.5v8.5M2.5 6.5L6 10l3.5-3.5"/></svg></span></button>
+      <button type="button" class="tscpop__opt tscpop__opt--ny" data-target="tsc-nye"><svg class="tscpop__opt-ic" width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M24 4v12M24 32v12M4 24h12M32 24h12M10 10l8 8M30 30l8 8M38 10l-8 8M18 30l-8 8"/></svg><span class="tscpop__opt-t">New Year&rsquo;s Eve</span><span class="tscpop__opt-s">See what&rsquo;s on <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.5v8.5M2.5 6.5L6 10l3.5-3.5"/></svg></span></button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var POPUP_ON = true;                      /* set to false to switch the pop-up off */
+  var XMAS_ENDS = Date.UTC(2026, 11, 26);   /* Christmas button disappears from 26 December 2026 */
+  var POPUP_ENDS = Date.UTC(2027, 0, 1);    /* the whole pop-up stops on 1 January 2027 */
+  var SNOOZE_HOURS = 24;                    /* once closed, it stays away this long */
+  var DELAY_MS = 1200;                      /* wait this long after the page loads */
+  var KEY = 'tscpop-festive-2026';
+
+  function init(){
+    var pop = document.getElementById('tscpop');
+    if (!pop || !POPUP_ON || pop.getAttribute('data-ready')) return;
+    pop.setAttribute('data-ready', '1');
+    var now = Date.now();
+    if (now >= POPUP_ENDS) return;
+    var force = location.search.indexOf('popup') > -1;
+    if (window.self !== window.top && !force) return;
+    if (!force) {
+      try { var last = +localStorage.getItem(KEY) || 0; if (SNOOZE_HOURS * 3600000 > now - last) return; } catch (e) {}
+    }
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    var opts = pop.querySelectorAll('.tscpop__opt'), shown = 0;
+    Array.prototype.forEach.call(opts, function(o){
+      var target = document.getElementById(o.getAttribute('data-target'));
+      var over = o.className.indexOf('tscpop__opt--xmas') > -1 && now >= XMAS_ENDS;
+      if (!target || over) { o.parentNode.removeChild(o); } else { shown++; }
+    });
+    if (!shown) return;
+    if (shown === 1) pop.querySelector('.tscpop__opts').className += ' is-single';
+    document.body.appendChild(pop);
+
+    var card = pop.querySelector('.tscpop__card'), html = document.documentElement, lastFocus = null, isOpen = false;
+    var parked = false, done = false, ticks = 0, prevOverflow = '', prevPad = '';
+    function snooze(){ try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
+    function focusEl(el){ try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+
+    function openPop(){
+      lastFocus = document.activeElement;
+      prevOverflow = html.style.overflow;
+      prevPad = html.style.paddingRight;
+      var bar = window.innerWidth - html.clientWidth;
+      html.style.overflow = 'hidden';
+      if (bar > 0) html.style.paddingRight = bar + 'px';
+      pop.hidden = false;
+      void pop.offsetWidth;
+      pop.classList.add('is-open');
+      isOpen = true;
+      document.addEventListener('keydown', onKey);
+      setTimeout(function(){ focusEl(card); }, 60);
+    }
+    function closePop(after){
+      if (!isOpen) return;
+      isOpen = false;
+      done = true;
+      snooze();
+      pop.classList.remove('is-open');
+      document.removeEventListener('keydown', onKey);
+      setTimeout(function(){
+        pop.hidden = true;
+        html.style.overflow = prevOverflow;
+        html.style.paddingRight = prevPad;
+        if (after) { after(); } else if (lastFocus && lastFocus.focus) { focusEl(lastFocus); }
+      }, reduce ? 0 : 350);
+    }
+    function goTo(id){
+      closePop(function(){
+        var t = document.getElementById(id);
+        if (!t) return;
+        t.classList.add('is-in');
+        var y = t.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+        t.classList.remove('tsc-flash');
+        setTimeout(function(){ t.classList.add('tsc-flash'); }, reduce ? 0 : 800);
+        setTimeout(function(){ t.classList.remove('tsc-flash'); }, reduce ? 2000 : 2800);
+        var link = t.querySelector('a');
+        if (link) setTimeout(function(){ focusEl(link); }, reduce ? 0 : 900);
+      });
+    }
+    function onKey(e){
+      if (e.key === 'Escape' || e.key === 'Esc') { closePop(); return; }
+      if (e.key !== 'Tab') return;
+      var f = card.querySelectorAll('button');
+      var first = f.item(0), lastB = f.item(f.length - 1), a = document.activeElement;
+      if (e.shiftKey && (a === first || a === card)) { e.preventDefault(); focusEl(lastB); }
+      else if (!e.shiftKey && a === lastB) { e.preventDefault(); focusEl(first); }
+    }
+
+    pop.querySelector('.tscpop__x').addEventListener('click', function(){ closePop(); });
+    pop.addEventListener('click', function(e){ if (e.target === pop) closePop(); });
+    Array.prototype.forEach.call(pop.querySelectorAll('.tscpop__opt'), function(o){
+      o.addEventListener('click', function(){ goTo(o.getAttribute('data-target')); });
+    });
+    /* The site's newsletter sign-up pop-up can open at the same moment. While it is showing full screen,
+       this pop-up steps aside, then comes back once the newsletter one is closed, so the two never stack.
+       (Once closed, the newsletter one shrinks to a small button in the corner, which is ignored.) */
+    function otherPopupOpen(){
+      var open = false, vw = window.innerWidth, vh = window.innerHeight;
+      Array.prototype.forEach.call(document.querySelectorAll('.mcforms-wrapper'), function(w){
+        var root = w.shadowRoot || w;
+        Array.prototype.forEach.call(root.querySelectorAll('form'), function(f){
+          if (window.getComputedStyle(f).display === 'none') return;
+          Array.prototype.forEach.call(f.children, function(c){
+            var r = c.getBoundingClientRect();
+            if (r.width > vw * 0.5 && r.height > vh * 0.5) open = true;
+          });
+        });
+      });
+      return open;
+    }
+    function park(){
+      isOpen = false;
+      parked = true;
+      pop.classList.remove('is-open');
+      document.removeEventListener('keydown', onKey);
+      pop.hidden = true;
+      html.style.overflow = prevOverflow;
+      html.style.paddingRight = prevPad;
+    }
+    function watch(){
+      if (done) return;
+      ticks++;
+      var other = otherPopupOpen();
+      if (isOpen && other) { park(); }
+      else if (parked && !other) { parked = false; openPop(); }
+      if (150 > ticks) setTimeout(watch, 600);
+    }
+    setTimeout(function(){
+      if (!force && otherPopupOpen()) { parked = true; } else { openPop(); }
+      if (!force) setTimeout(watch, 600);
+    }, force ? 300 : DELAY_MS);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

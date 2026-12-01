@@ -1,0 +1,375 @@
+<!-- =====================================================================
+     THE SURREY CRICKETERS – GALLERY PAGE – GALLERY PAGE
+     Lives in: the Gallery page (https://surreycricketers.com/gallery/),
+       Custom HTML block 4 of 5.
+     Title band, one section per group of photos, "Follow along" and the
+     full-screen photo viewer. Add a photo by copying one tscg-i line in the
+     right group and changing the two image addresses and the alt text.
+     ===================================================================== -->
+<!-- GALLERY PAGE: the green title band, one section per group of photos, "Follow along", and the full-screen photo viewer. To add a photo, copy one tscg-i line inside the right group and change the two image addresses (the big one in href, the small one in src), the alt text and --r (the photo's width divided by its height). Then update the number on that group's link in the title band. -->
+<style>/* Gallery page (this page only): the green title band with links to each group, one section per group with its heading, the photo grid that keeps each photo's shape, follow along, and the full-screen viewer. */
+.page-wrapper:has(>.tscg-hero),#content:has(>.tscg-hero){padding-top:0;padding-bottom:0}
+html.tscg-locked{overflow:hidden}
+.tsc.tscg-hero{padding:76px 0 70px;text-align:center}
+.tsc .tscg-h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,68px);line-height:1.04;letter-spacing:-.01em;text-transform:none;text-wrap:balance;color:#FFFDF8}
+.tsc .tscg-lede{max-width:560px;margin:16px auto 0;font-family:var(--serif);font-size:clamp(19px,2vw,23px);font-style:italic;font-weight:500;line-height:1.4;color:#D3DED5}
+.tsc .tscg-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px auto 0}
+.tsc .tscg-jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid rgba(247,243,233,.4);border-radius:999px;background:transparent;color:#F7F3E9;font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s}
+.tsc .tscg-jump a span{font-weight:500;letter-spacing:.04em;color:var(--sage);transition:color .2s}
+.tsc .tscg-jump a:hover{border-color:#F7F3E9;background:#F7F3E9;color:var(--pitch)}
+.tsc .tscg-jump a:hover span{color:var(--muted)}
+.tsc .tscg-jump a:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.tsc.tscg-group{padding:80px 0 88px;background:#FBF8EF;scroll-margin-top:72px}
+.tsc.tscg-group--sage{background:var(--outfield)}
+.tsc .tscg-wrap{max-width:1440px}
+.tsc .tscg-ghead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 48px;margin:0 0 28px;padding-bottom:24px;border-bottom:1px solid var(--line-2)}
+.tsc .tscg-ghead .tsc-eyebrow{margin:0 0 10px}
+.tsc .tscg-h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(34px,3.8vw,50px);line-height:1.05;letter-spacing:-.005em;text-transform:none;color:var(--ink)}
+.tsc .tscg-gsub{max-width:400px;margin:0;font-size:16px;line-height:1.6;text-align:right;text-wrap:balance;color:var(--body)}
+.tsc .tscg-grid{--h:230px;display:flex;flex-wrap:wrap;gap:12px}
+.tsc .tscg-grid::after{content:"";flex-grow:1000000}
+.tsc a.tscg-i{position:relative;display:block;flex:var(--r) 1 calc(var(--r) * var(--h));overflow:hidden;border-radius:10px;background:#E4DCC8;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.tsc .tscg-i img{display:block;width:100%;height:auto;max-width:none;margin:0;aspect-ratio:var(--r);object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tsc a.tscg-i::after{content:"";position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,253,248,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318261F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 14px no-repeat;box-shadow:0 4px 12px rgba(24,38,31,.18);opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.tsc a.tscg-i:focus{outline:none}
+.tsc a.tscg-i:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.tsc a.tscg-i:focus-visible::after{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+.tsc a.tscg-i:hover img{transform:scale(1.04)}
+.tsc a.tscg-i:hover::after{opacity:1;transform:none}
+}
+.tsc.tscg-follow{padding:96px 0 104px;text-align:center}
+.tsc .tscg-follow__in{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:620px;margin:0 auto}
+.tsc .tscg-follow__in .tsc-eyebrow{margin:0}
+.tsc .tscg-follow__h{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(38px,4.4vw,58px);line-height:1.04;letter-spacing:-.005em;text-transform:none;text-wrap:balance;color:var(--ink)}
+.tsc .tscg-follow__t{margin:0;font-size:17px;line-height:1.65;color:var(--body)}
+.tsc .tscg-follow__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.tsc dialog.tscg-lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:rgba(12,18,15,.97);color:#F7F3E9;text-align:left}
+.tsc dialog.tscg-lb::backdrop{background:rgba(12,18,15,.9)}
+.tsc dialog.tscg-lb[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);animation:tscg-in .25s ease}
+@keyframes tscg-in{from{opacity:0}to{opacity:1}}
+.tsc .tscg-lb__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px 10px 28px}
+.tsc .tscg-lb__count{margin:0;font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:.2em;text-transform:uppercase;white-space:pre;color:var(--sage)}
+.tsc .tscg-lb__fig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;margin:0;padding:0 96px 30px}
+.tsc .tscg-lb__img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);margin:0;border-radius:4px;object-fit:contain;box-shadow:0 24px 60px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none;-webkit-user-drag:none;touch-action:pan-y}
+.tsc .tscg-lb__cap{max-width:760px;margin:0;font-family:var(--serif);font-size:20px;font-style:italic;font-weight:500;line-height:1.4;text-align:center;color:#E7EEE8}
+.tsc button.tscg-lb__btn{display:inline-flex;flex:none;align-items:center;justify-content:center;width:52px;height:52px;min-height:0;margin:0;padding:0;border:1.5px solid rgba(247,243,233,.45);border-radius:50%;background:rgba(12,18,15,.45);box-shadow:none;color:#F7F3E9;font-size:0;line-height:1;letter-spacing:0;text-transform:none;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.tsc button.tscg-lb__btn:hover{border-color:#F7F3E9;background:#F7F3E9;color:#16211B}
+.tsc button.tscg-lb__btn:focus{outline:none}
+.tsc button.tscg-lb__btn:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.tsc button.tscg-lb__btn svg{display:block;flex:none;pointer-events:none}
+.tsc button.tscg-lb__prev,.tsc button.tscg-lb__next{position:absolute;top:50%;margin-top:-26px}
+.tsc button.tscg-lb__prev{left:24px}
+.tsc button.tscg-lb__next{right:24px}
+@media (max-width:900px){
+.tsc .tscg-ghead{flex-direction:column;align-items:flex-start}
+.tsc .tscg-gsub{text-align:left}
+}
+@media (max-width:700px){
+.tsc .tscg-lb__top{padding:14px 14px 8px 20px}
+.tsc .tscg-lb__fig{padding:0 12px 96px}
+.tsc .tscg-lb__img{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}
+.tsc .tscg-lb__cap{font-size:17px}
+.tsc button.tscg-lb__prev,.tsc button.tscg-lb__next{top:auto;bottom:22px;margin-top:0}
+.tsc button.tscg-lb__prev{left:calc(50% - 66px)}
+.tsc button.tscg-lb__next{right:calc(50% - 66px)}
+}
+@media (max-width:1199px){.tsc .tscg-grid{--h:200px}}
+@media (max-width:849px){.tsc .tscg-grid{--h:170px;gap:10px}.tsc.tscg-group{padding:64px 0 72px}}
+@media (max-width:640px){
+.tsc.tscg-hero{padding:52px 0 48px}
+.tsc .tscg-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:320px;margin-top:26px}
+.tsc .tscg-jump a{justify-content:center;padding:0 10px;font-size:12px}
+.tsc .tscg-jump a:last-child:nth-child(odd){grid-column:1 / -1}
+.tsc.tscg-group{padding:52px 0 56px}
+.tsc .tscg-ghead{gap:8px;margin-bottom:20px;padding-bottom:18px}
+.tsc .tscg-gsub{font-size:15px}
+.tsc.tscg-follow{padding:72px 0}
+.tsc .tscg-follow__btns .tsc-btn{flex:1 1 auto}
+}
+@media (max-width:600px){
+.tsc .tscg-grid{--h:108px;gap:8px}
+.tsc a.tscg-i{border-radius:8px}
+.tsc a.tscg-i::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+.tsc .tscg-i img,.tsc a.tscg-i::after{transition:none}
+.tsc a.tscg-i:hover img{transform:none}
+.tsc dialog.tscg-lb[open]{animation:none}
+}</style>
+<section class="tsc tsc-dark tscg-hero" aria-labelledby="tscg-h">
+  <div class="tsc-wrap">
+    <span class="tsc-eyebrow">Gallery</span>
+    <h1 class="tscg-h1" id="tscg-h">Life at The Cricketers</h1>
+    <p class="tscg-lede">The pub, the garden, the kitchen and the bar.</p>
+    <nav class="tscg-jump" aria-label="Photo groups">
+      <a href="#tscg-outside">Outside <span>20</span></a>
+      <a href="#tscg-inside">Inside <span>28</span></a>
+      <a href="#tscg-food">Food <span>32</span></a>
+      <a href="#tscg-drinks">Drinks <span>13</span></a>
+      <a href="#tscg-seasonal">Seasonal <span>12</span></a>
+    </nav>
+  </div>
+</section>
+<section class="tsc tscg-group" id="tscg-outside" aria-labelledby="tscg-outside-h">
+  <div class="tsc-wrap tscg-wrap">
+    <div class="tscg-ghead tsc-reveal">
+      <div><span class="tsc-eyebrow">Outside</span><h2 class="tscg-h2" id="tscg-outside-h">The pub &amp; garden</h2></div>
+      <p class="tscg-gsub">On Chertsey Road in Windlesham &ndash; out front, on the terrace and in the garden.</p>
+    </div>
+    <div class="tscg-grid">
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_178.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_178.jpg?w=640&amp;quality=80" alt="The front of The Surrey Cricketers with its sign, window boxes and a bench" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20200712_145346.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20200712_145346.jpg?w=640&amp;quality=80" alt="The front of the pub on a summer day, with parasols and the hanging sign" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_110.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_110.jpg?w=640&amp;quality=80" alt="The covered terrace with rattan chairs and round tables under a timber roof" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20201001_180733.jpg?w=2000&amp;quality=80" style="--r:0.917"><img src="/wp-content/uploads/2026/11/20201001_180733.jpg?w=640&amp;quality=80" alt="Friends and their dog sitting under the parasols in the garden" width="640" height="698" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_136.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_136.jpg?w=640&amp;quality=80" alt="The open garden with wooden tables, chairs and a parasol" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG_0516.jpg?w=2000&amp;quality=80" style="--r:1.502"><img src="/wp-content/uploads/2026/11/IMG_0516.jpg?w=640&amp;quality=80" alt="The team lined up outside the front of the pub" width="640" height="426" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_176.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_176.jpg?w=640&amp;quality=80" alt="The white-painted front of the pub, dressed with festive garlands" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20250531_114941-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2026/11/20250531_114941-rotated.jpg?w=640&amp;quality=80" alt="The garden bar under a teal parasol" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_122.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_122.jpg?w=640&amp;quality=80" alt="Long wooden tables on the covered terrace, with red baubles hanging from the roof" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_134.jpg?w=2000&amp;quality=80" style="--r:1.462"><img src="/wp-content/uploads/2020/10/TSC_134.jpg?w=640&amp;quality=80" alt="The front of The Surrey Cricketers on a sunny day" width="640" height="438" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20190914_110113.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20190914_110113.jpg?w=640&amp;quality=80" alt="The covered terrace on a sunny day, with planters and hanging baskets" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_130.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_130.jpg?w=640&amp;quality=80" alt="Round tables and a patio heater on the covered terrace" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20250531_120038-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2026/11/20250531_120038-rotated.jpg?w=640&amp;quality=80" alt="The garden bar with hanging baskets and parasols" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20200913_105214.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20200913_105214.jpg?w=640&amp;quality=80" alt="Picnic benches and parasols in the garden beside the flower beds" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_140.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_140.jpg?w=640&amp;quality=80" alt="Grey rattan chairs and patio heaters on the covered terrace" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_133.jpg?w=2000&amp;quality=80" style="--r:1.284"><img src="/wp-content/uploads/2020/10/TSC_133.jpg?w=640&amp;quality=80" alt="The timber barn with the pub sign and a chalkboard" width="640" height="499" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG-20201201-WA0023.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/IMG-20201201-WA0023.jpg?w=640&amp;quality=80" alt="The covered terrace with bunting, rattan chairs and poinsettias" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_128.jpg?w=2000&amp;quality=80" style="--r:1.538"><img src="/wp-content/uploads/2020/10/TSC_128.jpg?w=640&amp;quality=80" alt="The garden lawn with picnic benches, parasols and flower beds" width="640" height="416" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_135.jpg?w=2000&amp;quality=80" style="--r:0.913"><img src="/wp-content/uploads/2020/10/TSC_135.jpg?w=640&amp;quality=80" alt="The hanging pub sign for The Surrey Cricketers" width="640" height="701" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_129.jpg?w=2000&amp;quality=80" style="--r:1.686"><img src="/wp-content/uploads/2020/10/TSC_129.jpg?w=640&amp;quality=80" alt="Picnic tables and parasols on the lawn" width="640" height="380" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+<section class="tsc tscg-group tscg-group--sage" id="tscg-inside" aria-labelledby="tscg-inside-h">
+  <div class="tsc-wrap tscg-wrap">
+    <div class="tscg-ghead tsc-reveal">
+      <div><span class="tsc-eyebrow">Inside</span><h2 class="tscg-h2" id="tscg-inside-h">The bar &amp; dining room</h2></div>
+      <p class="tscg-gsub">The bar, the beamed dining room and plenty of cosy corners.</p>
+    </div>
+    <div class="tscg-grid">
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/Copy-of-DS-1-05-24_1.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/Copy-of-DS-1-05-24_1.jpg?w=640&amp;quality=80" alt="The dining room under its timber beams, hung with festive garlands and glowing lanterns" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_49.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_49.jpg?w=640&amp;quality=80" alt="A cosy corner table by the window with a cushioned window seat" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_209.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_209.jpg?w=640&amp;quality=80" alt="Tables along the leather banquette beneath the lit wine wall" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_173.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_173.jpg?w=640&amp;quality=80" alt="Looking through an archway into the dining room, with leather chairs in the foreground" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20191108_185115.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20191108_185115.jpg?w=640&amp;quality=80" alt="A packed dining room on a busy evening" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_5.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_5.jpg?w=640&amp;quality=80" alt="The long leather banquette beneath the windows, with paper stars hanging from the beams" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_46.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_46.jpg?w=640&amp;quality=80" alt="A brick fireplace with a wood burner and an oval mirror" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_203.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_203.jpg?w=640&amp;quality=80" alt="The dining room and the lit wine wall, with tables laid for service" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_18.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_18.jpg?w=640&amp;quality=80" alt="A wall shelf of plants lit by a brass lamp beside a metal tree sculpture" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_55.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_55.jpg?w=640&amp;quality=80" alt="A leather booth and wooden table beneath framed prints and a brass lamp" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_10.jpg?w=2000&amp;quality=80" style="--r:1.505"><img src="/wp-content/uploads/2026/11/DS-1-05-24_10.jpg?w=640&amp;quality=80" alt="Evening light in the dining room beside the glowing wine wall" width="640" height="425" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_175.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_175.jpg?w=640&amp;quality=80" alt="A table by the archway leading into the dining room" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_94.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_94.jpg?w=640&amp;quality=80" alt="The blue-panelled bar with leather tub chairs in front" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_19.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_19.jpg?w=640&amp;quality=80" alt="A table by the window with a Surrey Cricketers menu stand, salt and pepper and dried flowers" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_208.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_208.jpg?w=640&amp;quality=80" alt="The beamed dining room with long tables and a large wall clock" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_105.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2020/10/TSC_105.jpg?w=640&amp;quality=80" alt="A full dining room on a busy evening" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24.jpg?w=640&amp;quality=80" alt="Tables laid across the beamed dining room, with garlands along the rafters and the lit wine wall" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_215.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_215.jpg?w=640&amp;quality=80" alt="A dining area with blue-grey chairs, festive garlands and mirrors" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_108-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2020/10/TSC_108-rotated.jpg?w=640&amp;quality=80" alt="Tables laid in the dining room" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_15.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_15.jpg?w=640&amp;quality=80" alt="Long tables laid along the leather banquette under garland-wrapped beams" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_131.jpg?w=2000&amp;quality=80" style="--r:1.414"><img src="/wp-content/uploads/2020/10/TSC_131.jpg?w=640&amp;quality=80" alt="The beamed dining room with the wine wall" width="640" height="452" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_30.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_30.jpg?w=640&amp;quality=80" alt="The beamed dining room laid for service, with festive garlands overhead" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_102.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2020/10/TSC_102.jpg?w=640&amp;quality=80" alt="A chalkboard reading It&rsquo;s OK to eat pizza" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_124.jpg?w=2000&amp;quality=80" style="--r:1.414"><img src="/wp-content/uploads/2020/10/TSC_124.jpg?w=640&amp;quality=80" alt="Logs burning in the open fire" width="640" height="452" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_132.jpg?w=2000&amp;quality=80" style="--r:1.403"><img src="/wp-content/uploads/2020/10/TSC_132.jpg?w=640&amp;quality=80" alt="Wine glasses and a menu on a table, with the garden beyond" width="640" height="456" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_114.jpg?w=2000&amp;quality=80" style="--r:1.484"><img src="/wp-content/uploads/2020/10/TSC_114.jpg?w=640&amp;quality=80" alt="Three of the team chatting in the pub" width="640" height="431" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_130.jpg?w=2000&amp;quality=80" style="--r:1.499"><img src="/wp-content/uploads/2020/10/TSC_130.jpg?w=640&amp;quality=80" alt="A laid table with wine glasses and a menu" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_111.jpg?w=2000&amp;quality=80" style="--r:3.202"><img src="/wp-content/uploads/2020/10/TSC_111.jpg?w=640&amp;quality=80" alt="Stacked logs either side of the wine racks" width="640" height="200" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+<section class="tsc tscg-group" id="tscg-food" aria-labelledby="tscg-food-h">
+  <div class="tsc-wrap tscg-wrap">
+    <div class="tscg-ghead tsc-reveal">
+      <div><span class="tsc-eyebrow">Food</span><h2 class="tscg-h2" id="tscg-food-h">From the kitchen</h2></div>
+      <p class="tscg-gsub">Pizza from the wood-fired oven and plenty more besides.</p>
+    </div>
+    <div class="tscg-grid">
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_252.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_252.jpg?w=640&amp;quality=80" alt="A close-up of a pizza topped with ham, mushrooms and black olives" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG-20210123-WA0005-1.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/IMG-20210123-WA0005-1.jpg?w=640&amp;quality=80" alt="Pepperoni pizzas baking in the wood-fired oven" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_298.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_298.jpg?w=640&amp;quality=80" alt="A folded calzone with ham, rocket and parmesan, served with a glass of red wine" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20251005_105136.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20251005_105136.jpg?w=640&amp;quality=80" alt="Macaroni cheese baked in little cast-iron skillets" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_262.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_262.jpg?w=640&amp;quality=80" alt="Tacos with pulled meat, pickled red onion and salad leaves" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_246.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_246.jpg?w=640&amp;quality=80" alt="Slicing a freshly baked pizza with a pizza wheel" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20260805_155648-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2026/11/20260805_155648-rotated.jpg?w=640&amp;quality=80" alt="Small plates to share, with dips, on a wooden table" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_189.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_189.jpg?w=640&amp;quality=80" alt="Flames roaring in the wood-fired pizza oven" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20260904_144439.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20260904_144439.jpg?w=640&amp;quality=80" alt="Sausages with mash, salad and a pot of mustard" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_236.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_236.jpg?w=640&amp;quality=80" alt="A pizza baking in the wood-fired oven" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_104-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2020/10/TSC_104-rotated.jpg?w=640&amp;quality=80" alt="A burger in a charcoal bun with slaw and rocket" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG_2225.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2026/11/IMG_2225.jpg?w=640&amp;quality=80" alt="Starters lined up on the pass, ready to go out" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20251005_105324-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2026/11/20251005_105324-rotated.jpg?w=640&amp;quality=80" alt="A skillet of golden macaroni cheese on a wooden board" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_232.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_232.jpg?w=640&amp;quality=80" alt="A ham, mushroom and olive pizza ready for the oven" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_113-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2020/10/TSC_113-rotated.jpg?w=640&amp;quality=80" alt="A margherita pizza with fresh tomatoes and basil, held up in the garden" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_286.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_286.jpg?w=640&amp;quality=80" alt="A pizza on the table with a glass of white wine" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG_2229.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2026/11/IMG_2229.jpg?w=640&amp;quality=80" alt="Plates with chargrilled bread and salad lined up on the pass" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_224.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_224.jpg?w=640&amp;quality=80" alt="Spreading tomato sauce over a fresh pizza base" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_109-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2020/10/TSC_109-rotated.jpg?w=640&amp;quality=80" alt="Chicken with orange and thyme, ready for the oven" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2019/10/tsc-newbg1.jpg?w=2000&amp;quality=80" style="--r:1.527"><img src="/wp-content/uploads/2019/10/tsc-newbg1.jpg?w=640&amp;quality=80" alt="A pizza topped with ham, rocket and soft cheese" width="640" height="419" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20260805_155838-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2026/11/20260805_155838-rotated.jpg?w=640&amp;quality=80" alt="A table by the banquette laid with small plates and drinks" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_237.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_237.jpg?w=640&amp;quality=80" alt="A pizza blistering on the floor of the oven" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_101.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2020/10/TSC_101.jpg?w=640&amp;quality=80" alt="A chocolate brownie topped with ice cream and pistachios, served in the garden" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_110.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2020/10/TSC_110.jpg?w=640&amp;quality=80" alt="A tray of Yorkshire puddings" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20200912_123713.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20200912_123713.jpg?w=640&amp;quality=80" alt="The open kitchen, with stacked logs and wine racks under the pizza counter" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_125.jpg?w=2000&amp;quality=80" style="--r:1.433"><img src="/wp-content/uploads/2020/10/TSC_125.jpg?w=640&amp;quality=80" alt="A warm salad of grains, grilled meat, tomatoes and herbs" width="640" height="447" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_123.jpg?w=2000&amp;quality=80" style="--r:1.33"><img src="/wp-content/uploads/2020/10/TSC_123.jpg?w=640&amp;quality=80" alt="Pressing out fresh pizza dough on a floured board" width="640" height="481" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_126.jpg?w=2000&amp;quality=80" style="--r:1.502"><img src="/wp-content/uploads/2020/10/TSC_126.jpg?w=640&amp;quality=80" alt="A colourful salad plated at a laid table" width="640" height="426" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_118.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2020/10/TSC_118.jpg?w=640&amp;quality=80" alt="Our chef spinning pizza dough in the kitchen" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_122.jpg?w=2000&amp;quality=80" style="--r:1.502"><img src="/wp-content/uploads/2020/10/TSC_122.jpg?w=640&amp;quality=80" alt="A pizza topped with red onion on a peel" width="640" height="426" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_137.jpg?w=2000&amp;quality=80" style="--r:1.555"><img src="/wp-content/uploads/2020/10/TSC_137.jpg?w=640&amp;quality=80" alt="Fire burning inside the pizza oven" width="640" height="412" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_117.jpg?w=2000&amp;quality=80" style="--r:1.289"><img src="/wp-content/uploads/2020/10/TSC_117.jpg?w=640&amp;quality=80" alt="The open kitchen with its pizza counter and stacked logs" width="640" height="497" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+<section class="tsc tscg-group tscg-group--sage" id="tscg-drinks" aria-labelledby="tscg-drinks-h">
+  <div class="tsc-wrap tscg-wrap">
+    <div class="tscg-ghead tsc-reveal">
+      <div><span class="tsc-eyebrow">Drinks</span><h2 class="tscg-h2" id="tscg-drinks-h">At the bar</h2></div>
+      <p class="tscg-gsub">Cask ales, craft beers, a wall of wine and a good few gins.</p>
+    </div>
+    <div class="tscg-grid">
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_52.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_52.jpg?w=640&amp;quality=80" alt="The bar with glasses hanging overhead and bottles lining the back bar" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_165.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_165.jpg?w=640&amp;quality=80" alt="A row of gins on the lit back-bar shelf" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/20201104_153219.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/20201104_153219.jpg?w=640&amp;quality=80" alt="The bar with its beer taps, spirits and hanging glasses" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_153.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_153.jpg?w=640&amp;quality=80" alt="The bar with its beer taps, hanging glasses and a festive wreath" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_106.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2020/10/TSC_106.jpg?w=640&amp;quality=80" alt="The lit wine wall" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_169.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_169.jpg?w=640&amp;quality=80" alt="Spirits and wines in lit wooden shelving" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_116.jpg?w=2000&amp;quality=80" style="--r:1.316"><img src="/wp-content/uploads/2020/10/TSC_116.jpg?w=640&amp;quality=80" alt="Pulling a pint at the bar" width="640" height="486" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG-20201201-WA0016.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/IMG-20201201-WA0016.jpg?w=640&amp;quality=80" alt="The green-panelled bar, with festive greenery above the back bar" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_101.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_101.jpg?w=640&amp;quality=80" alt="A Christmas wreath hanging over the beer taps, with glasses above" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_121.jpg?w=2000&amp;quality=80" style="--r:1.355"><img src="/wp-content/uploads/2020/10/TSC_121.jpg?w=640&amp;quality=80" alt="An espresso pouring from the coffee machine" width="640" height="472" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_119.jpg?w=2000&amp;quality=80" style="--r:1.667"><img src="/wp-content/uploads/2020/10/TSC_119.jpg?w=640&amp;quality=80" alt="A latte with a heart in the foam" width="640" height="384" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_115.jpg?w=2000&amp;quality=80" style="--r:0.88"><img src="/wp-content/uploads/2020/10/TSC_115.jpg?w=640&amp;quality=80" alt="Gins and other spirits lined up on the bar" width="640" height="727" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_120.jpg?w=2000&amp;quality=80" style="--r:1.502"><img src="/wp-content/uploads/2020/10/TSC_120.jpg?w=640&amp;quality=80" alt="Steamed milk being poured into a coffee" width="640" height="426" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+<section class="tsc tscg-group" id="tscg-seasonal" aria-labelledby="tscg-seasonal-h">
+  <div class="tsc-wrap tscg-wrap">
+    <div class="tscg-ghead tsc-reveal">
+      <div><span class="tsc-eyebrow">Seasonal</span><h2 class="tscg-h2" id="tscg-seasonal-h">Through the year</h2></div>
+      <p class="tscg-gsub">Christmas, snow days, big matches and everything in between.</p>
+    </div>
+    <div class="tscg-grid">
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_43.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_43.jpg?w=640&amp;quality=80" alt="The wood burner dressed for Christmas with stockings, a garland and round mirrors" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/6e92d2eb-34fb-4cd2-8100-d809f9fe0caf.png?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/6e92d2eb-34fb-4cd2-8100-d809f9fe0caf.png?w=640&amp;quality=80" alt="England fans in their shirts watching the football on the big screen in the garden" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_73.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_73.jpg?w=640&amp;quality=80" alt="A Father Christmas figure beside a decorated Christmas tree" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_3.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_3.jpg?w=640&amp;quality=80" alt="A windowsill dressed for Christmas with a little tree, candlesticks and a reindeer above a leather banquette" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG-20210124-WA0037-1.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/IMG-20210124-WA0037-1.jpg?w=640&amp;quality=80" alt="The front of The Surrey Cricketers under snow" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_71.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_71.jpg?w=640&amp;quality=80" alt="Two nutcracker soldiers on a shelf either side of a vase of dried flowers" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_79.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_79.jpg?w=640&amp;quality=80" alt="A window dressed with festive plants, a wreath and a reindeer above the banquette" width="640" height="427" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2020/10/TSC_107-rotated.jpg?w=2000&amp;quality=80" style="--r:0.75"><img src="/wp-content/uploads/2020/10/TSC_107-rotated.jpg?w=640&amp;quality=80" alt="The dining room decorated with Christmas garlands" width="640" height="853" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_51.jpg?w=2000&amp;quality=80" style="--r:0.667"><img src="/wp-content/uploads/2026/11/DS-1-05-24_51.jpg?w=640&amp;quality=80" alt="A knitted reindeer and a little potted tree on a windowsill" width="640" height="960" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/IMG-20210124-WA0036.jpg?w=2000&amp;quality=80" style="--r:1.333"><img src="/wp-content/uploads/2026/11/IMG-20210124-WA0036.jpg?w=640&amp;quality=80" alt="The pub and the lane sign after a snowfall" width="640" height="480" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_37.jpg?w=2000&amp;quality=80" style="--r:0.8"><img src="/wp-content/uploads/2026/11/DS-1-05-24_37.jpg?w=640&amp;quality=80" alt="Wine bottles in a wall rack above a shelf of plants and a Father Christmas figure" width="640" height="800" loading="lazy" decoding="async"></a>
+        <a class="tscg-i" href="/wp-content/uploads/2026/11/DS-1-05-24_61.jpg?w=2000&amp;quality=80" style="--r:1.5"><img src="/wp-content/uploads/2026/11/DS-1-05-24_61.jpg?w=640&amp;quality=80" alt="A twig wreath with a tiny Christmas tree hanging at the bar" width="640" height="427" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+<section class="tsc tsc-pat tscg-follow" aria-labelledby="tscg-follow-h">
+  <div class="tsc-wrap">
+    <div class="tscg-follow__in tsc-reveal">
+      <span class="tsc-eyebrow">Follow along</span>
+      <h2 class="tscg-follow__h" id="tscg-follow-h">There&rsquo;s always more on our socials</h2>
+      <p class="tscg-follow__t">See what&rsquo;s on, what&rsquo;s new on the menu and everyday life at the pub.</p>
+      <div class="tscg-follow__btns">
+        <a class="tsc-btn tsc-btn--green" href="https://www.instagram.com/thesurreycricketerswindlesham/" target="_blank" rel="noopener">Instagram</a>
+        <a class="tsc-btn tsc-btn--ghost" href="https://www.facebook.com/thesurreycricketers" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <dialog class="tscg-lb" aria-label="Photo viewer">
+    <div class="tscg-lb__top">
+      <p class="tscg-lb__count" aria-live="polite"></p>
+      <button type="button" class="tscg-lb__btn tscg-lb__close" aria-label="Close the photo viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <figure class="tscg-lb__fig">
+      <img class="tscg-lb__img" alt="" draggable="false">
+      <figcaption class="tscg-lb__cap"></figcaption>
+    </figure>
+    <button type="button" class="tscg-lb__btn tscg-lb__prev" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tscg-lb__btn tscg-lb__next" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
+</section>
+<script>
+(function () {
+  /* Gallery: opens the full-screen viewer when a photo is clicked, and steps through every photo on the page. Written without a less-than sign, which WordPress would garble. */
+  var d = document.documentElement;
+  if (d.getAttribute('data-tscg-ready')) return;
+  d.setAttribute('data-tscg-ready', '1');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.tscg-grid a.tscg-i'));
+  if (!items.length) return;
+
+  /* the full-screen viewer; without it (very old browsers) a click just opens the photo itself */
+  var lb = document.querySelector('.tscg-lb');
+  if (!lb || typeof lb.showModal !== 'function') return;
+  var big = lb.querySelector('.tscg-lb__img'), cap = lb.querySelector('.tscg-lb__cap'), num = lb.querySelector('.tscg-lb__count');
+  var total = items.length, pos = 0, opener = null, token = 0, swiped = false;
+
+  function label(a) {
+    var grp = a.closest('.tscg-group'), e = grp ? grp.querySelector('.tsc-eyebrow') : null;
+    return e ? e.textContent + '  ·  ' : '';
+  }
+  function show(i) {
+    if (i >= total) i = 0;
+    if (0 > i) i = total - 1;
+    pos = i;
+    var a = items[i], thumb = a.querySelector('img'), my = ++token;
+    big.src = thumb.currentSrc || thumb.src;
+    big.alt = thumb.alt;
+    cap.textContent = thumb.alt;
+    num.textContent = label(a) + (i + 1) + ' / ' + total;
+    var full = new Image();
+    full.onload = function () { if (my === token) big.src = a.href; };
+    full.src = a.href;
+    [i + 1, i - 1].forEach(function (j) { var p = new Image(); p.src = items[(j + total) % total].href; });
+  }
+  function open(a) {
+    opener = a;
+    d.classList.add('tscg-locked');
+    lb.showModal();
+    show(items.indexOf(a));
+  }
+  function close() { if (lb.open) lb.close(); }
+  lb.addEventListener('close', function () {
+    d.classList.remove('tscg-locked');
+    token++;
+    big.removeAttribute('src');
+    if (opener) opener.focus();
+  });
+  items.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      open(a);
+    });
+  });
+  lb.querySelector('.tscg-lb__close').addEventListener('click', close);
+  lb.querySelector('.tscg-lb__prev').addEventListener('click', function () { show(pos - 1); });
+  lb.querySelector('.tscg-lb__next').addEventListener('click', function () { show(pos + 1); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(pos + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(pos - 1); }
+  });
+  /* a click on the dark background closes it */
+  lb.addEventListener('click', function (e) {
+    if (swiped) return;
+    if (e.target === lb || e.target.classList.contains('tscg-lb__fig') || e.target.classList.contains('tscg-lb__top')) close();
+  });
+  /* swipe left or right on a phone */
+  var sx = 0, sy = 0, down = false;
+  lb.addEventListener('pointerdown', function (e) { down = true; sx = e.clientX; sy = e.clientY; });
+  lb.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    down = false;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50) {
+      if (Math.abs(dx) > Math.abs(dy)) {
+        show(dx > 0 ? pos - 1 : pos + 1);
+        swiped = true;
+        window.setTimeout(function () { swiped = false; }, 350);
+      }
+    }
+  });
+})();
+</script>

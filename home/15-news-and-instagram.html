@@ -1,0 +1,35 @@
+<!-- =====================================================================
+     THE SURREY CRICKETERS – HOME PAGE – NEWS AND INSTAGRAM
+     Lives in: the Home page (https://surreycricketers.com/),
+       Custom HTML block 16 of 18.
+     Latest two blog posts (the theme's blog_posts shortcode) and the
+     Instagram feed (the instagram-feed shortcode, from the Smash Balloon
+     plugin).
+     ===================================================================== -->
+<section class="tsc tsc-pat-sage tsc-sec" aria-label="News and Instagram">
+<style>/* Instagram: keep the feed to two tidy rows on phones and tablets (this page only; the feed's own settings are unchanged).
+   Our own "Follow us on Instagram" link sits under it, so the feed's blue follow button is hidden. */
+.tsc #sb_instagram #sbi_load .sbi_follow_btn{display:none}
+.tsc #sb_instagram{padding-bottom:0 !important}
+@media (max-width:849px){
+.tsc #sb_instagram #sbi_images{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px !important}
+.tsc #sb_instagram #sbi_images .sbi_item:nth-child(n+9){display:none !important}
+}
+@media (max-width:480px){
+.tsc #sb_instagram #sbi_images{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:6px !important}
+.tsc #sb_instagram #sbi_images .sbi_item:nth-child(n+7){display:none !important}
+}</style>
+  <div class="tsc-wrap tsc-two">
+    <div class="tsc-card tsc-panel">
+      <span class="tsc-eyebrow">News</span>
+      <h2 class="tsc-h2">From the blog</h2>
+      [blog_posts type="row" width="full-width" columns="2" columns__sm="1" posts="2"]
+    </div>
+    <div class="tsc-card tsc-panel">
+      <span class="tsc-eyebrow">Instagram</span>
+      <h2 class="tsc-h2">Follow along</h2>
+      [instagram-feed feed=1]
+      <div class="tsc-btns" style="margin-top:18px"><a class="tsc-link" href="https://www.instagram.com/thesurreycricketerswindlesham/" target="_blank" rel="noopener">Follow us on Instagram</a></div>
+    </div>
+  </div>
+</section>
