@@ -1,0 +1,66 @@
+<!-- =====================================================================
+     THE SURREY CRICKETERS – WORK WITH US PAGE – MAIN
+     Lives in: the Work with us page (https://surreycricketers.com/work-with-us/),
+       Custom HTML block 4 of 5.
+     The green title band, the "work with us" wording and the button to send
+     a CV. To change the wording, edit the text between <p> and </p>.
+     The button emails adm.pubco@gmail.com: change the address in BOTH places
+     on the button line (href and text).
+     ===================================================================== -->
+<!-- WORK WITH US PAGE: the green title band, the "work with us" wording and the button to send a CV. To change the wording, edit the text between <p> and </p>. The button sends an email to adm.pubco@gmail.com: to change the address, change it in BOTH places on the button line (href and text). -->
+<style>/* Work with us page (this page only): title band, the wording in a card, and the button to send a CV. */
+.page-wrapper:has(>.tscw-hero),#content:has(>.tscw-hero){padding-top:0;padding-bottom:0}
+.tsc.tscw-hero{padding:76px 0 70px;text-align:center}
+.tsc .tscw-h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.4vw,68px);line-height:1.04;letter-spacing:-.01em;text-transform:none;text-wrap:balance;color:#FFFDF8}
+.tsc.tscw-main{padding:72px 0 104px}
+.tsc .tscw-card{max-width:1000px;margin:0 auto;padding:64px 72px 60px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px rgba(24,38,31,.08)}
+.tsc .tscw-intro{max-width:780px;margin:0 auto;text-align:center}
+.tsc .tscw-intro .tsc-eyebrow{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 20px;padding:0;border:0}
+.tsc .tscw-intro .tsc-eyebrow::before,.tsc .tscw-intro .tsc-eyebrow::after{content:"";width:44px;height:1px;background:var(--line-2)}
+.tsc .tscw-lede{margin:0;font-family:var(--serif);font-size:clamp(24px,2.6vw,31px);font-weight:500;line-height:1.38;text-wrap:balance;color:var(--ink)}
+.tsc .tscw-body{margin:52px 0 0;padding:48px 0 0;border-top:1px solid var(--line);columns:2;column-gap:72px;column-rule:1px solid var(--line)}
+.tsc .tscw-body p{margin:0 0 20px;break-inside:avoid;color:var(--body)}
+.tsc .tscw-body p:last-child{margin-bottom:0}
+.tsc .tscw-cta{display:flex;justify-content:center;margin:52px 0 0}
+.tsc .tscw-cta .tsc-btn{gap:12px;min-height:56px;padding:12px 30px;font-size:15.5px;line-height:1.3;letter-spacing:.03em;text-transform:none;white-space:normal;text-align:center}
+.tsc .tscw-cta svg{display:block;flex:none}
+@media (max-width:849px){
+.tsc .tscw-card{padding:48px 36px 44px}
+.tsc .tscw-body{columns:1}
+}
+@media (max-width:640px){
+.tsc.tscw-hero{padding:52px 0 48px}
+.tsc.tscw-main{padding:36px 0 64px}
+.tsc .tscw-card{padding:36px 22px 32px;border-radius:12px}
+.tsc .tscw-intro .tsc-eyebrow::before,.tsc .tscw-intro .tsc-eyebrow::after{width:28px}
+.tsc .tscw-lede{font-size:22px}
+.tsc .tscw-body{margin-top:36px;padding-top:32px}
+.tsc .tscw-body p{font-size:16px;margin-bottom:18px}
+.tsc .tscw-cta{margin-top:36px}
+.tsc .tscw-cta .tsc-btn{width:100%;padding:12px 18px;font-size:15px}
+}</style>
+<section class="tsc tsc-dark tscw-hero" aria-labelledby="tscw-h">
+  <div class="tsc-wrap">
+    <span class="tsc-eyebrow">The Surrey Cricketers</span>
+    <h1 class="tscw-h1" id="tscw-h">Work with us</h1>
+  </div>
+</section>
+<section class="tsc tsc-pat tscw-main" aria-labelledby="tscw-h2">
+  <div class="tsc-wrap">
+    <div class="tscw-card">
+      <div class="tscw-intro">
+        <h2 class="tsc-eyebrow" id="tscw-h2">Work with us</h2>
+        <p class="tscw-lede">Our goal at The Surrey Cricketers is to go above and beyond our customers&rsquo; expectations to provide a memorable experience, whether dining with us, drinking, experiencing our website or in conversation over the phone.</p>
+      </div>
+      <div class="tscw-body">
+        <p>We want to assist our team achieve professional goals whilst working at The Surrey Cricketers. Team members will be given the opportunity to broaden skills from day one of employment and we will always be supported in this learning process.</p>
+        <p>We are always looking for dedicated, passionate individuals with a personality who are striving to build their career in the hospitality industry.</p>
+        <p>If you would like to be part of The Surrey Cricketers Team the rewards for the successful applicants will be working in a safe, professional, challenging environment where the standards are set very high. Establishing yourself as an integral part of the team resulting in personal and financial benefits. We offer competitive packages to the right candidates.</p>
+        <p>The Surrey Cricketers is committed to equal opportunities, all employees, job applicants and customers will be given equal and impartial treatment, without regard to their race, colour, religion, nationality, ethnic origin, gender, sexual orientation, marital status or disability.</p>
+      </div>
+      <div class="tscw-cta">
+        <a class="tsc-btn tsc-btn--red" href="mailto:adm.pubco@gmail.com?subject=CV%20%E2%80%93%20Working%20at%20The%20Surrey%20Cricketers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span>Send your CV to adm.pubco<wbr>@gmail.com</span></a>
+      </div>
+    </div>
+  </div>
+</section>

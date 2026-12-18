@@ -14,8 +14,9 @@ The site runs on WordPress (Flatsome theme). Each page is built from **Custom HT
 | `gallery/` | Gallery (5 blocks) | https://surreycricketers.com/gallery/ |
 | `book/` | Book a table (5 blocks) | https://surreycricketers.com/book/ |
 | `privacy-policy/` | Privacy Policy (5 blocks) | https://surreycricketers.com/privacy-policy/ |
+| `work-with-us/` | Work with us (5 blocks) | https://surreycricketers.com/work-with-us/ |
 
-The header and footer are a block on every page, not one shared part of the theme. To change a menu link or the opening hours, change it on all four pages: `02-header.html` in each folder, and `17-footer.html` (Home) or `04-footer.html` (the others).
+The header and footer are a block on every page, not one shared part of the theme. To change a menu link or the opening hours, change it on all five pages: `02-header.html` in each folder, and `17-footer.html` (Home) or `04-footer.html` (the others).
 
 ## Editing a block
 
